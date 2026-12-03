@@ -140,16 +140,36 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
-        String status = "A Venda";
-        produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
-        produto.setStatus(status);
-        
-        ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
+   try {
+            String nome = cadastroNome.getText().trim();
+            String valorTexto = cadastroValor.getText().trim().replace(",", ".");
+            String status = "A Venda";
+
+            if (nome.isEmpty() || valorTexto.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Preencha o nome e o valor do produto.");
+                return;
+            }
+
+            double valorDecimal = Double.parseDouble(valorTexto);
+            Integer valor = (int) valorDecimal;
+
+            ProdutosDTO produto = new ProdutosDTO();
+            produto.setNome(nome);
+            produto.setValor(valor);
+            produto.setStatus(status);
+
+            ProdutosDAO produtodao = new ProdutosDAO();
+            produtodao.cadastrarProduto(produto);
+
+            javax.swing.JOptionPane.showMessageDialog(this, "Produto cadastrado com sucesso!");
+            cadastroNome.setText("");
+            cadastroValor.setText("");
+            cadastroNome.requestFocus();
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Digite um valor numérico válido (ex.: 255 ou 255,00).");
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao salvar: " + e.getMessage());
+        }
         
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
